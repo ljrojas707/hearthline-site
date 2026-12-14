@@ -50,13 +50,14 @@ async function loadAll(){
  return out;
 }
 
+/* front photo, plus the second photo (the back) that fades in on hover */
+const pics=p=>{const [a,b]=imgs(p);if(!a)return'';return `<img src="${esc(a.url)}" alt="${esc(p.name)}" loading="lazy">`+(b?`<img class="back" src="${esc(b.url)}" alt="" loading="lazy">`:'')};
 /* paint the page with real products */
 function paint(){
  if(!S.ok)return;
  $$('[data-fw-slot]').forEach(box=>{
   const p=S.slots[box.dataset.fwSlot];if(!p||box.dataset.painted===p.slug)return;box.dataset.painted=p.slug;
-  const im=imgs(p)[0];
-  box.querySelector('.im').innerHTML=im?`<img src="${esc(im.url)}" alt="${esc(p.name)}" loading="lazy">`:'';
+  box.querySelector('.im').innerHTML=pics(p);
   box.querySelector('h4').textContent=p.name;
   const soon=box.querySelector('.soon');soon.textContent=(p.variants||[]).some(inStock)?money(minPrice(p)):'Sold out';soon.className='soon price';
   box.classList.add('live');box.tabIndex=0;box.setAttribute('role','button');box.setAttribute('aria-label','View '+p.name);
@@ -65,7 +66,7 @@ function paint(){
   const ps=['hoodie','shirt','pants'].map(k=>S.slots[card.dataset.set+'/'+k]).filter(Boolean);if(!ps.length||card.dataset.painted)return;card.dataset.painted=1;
   const lo=ps.map(minPrice).filter(Boolean).sort((a,b)=>a.value-b.value)[0];
   const s=card.querySelector('.soon');if(s&&lo){s.textContent='From '+money(lo);s.className='soon price'}
-  const hero=imgs(ps[0])[0],im=card.querySelector('.im');if(hero&&im){im.classList.add('photo');im.innerHTML=`<img src="${esc(hero.url)}" alt="${esc(ps[0].name)}" loading="lazy">`}
+  const im=card.querySelector('.im');if(im&&imgs(ps[0]).length){im.classList.add('photo');im.innerHTML=pics(ps[0])}
  });
 }
 
