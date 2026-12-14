@@ -37,8 +37,16 @@ function slotOf(p){
  return piece?set+'/'+piece[0]:null;
 }
 
+async function loadCol(slug){
+ const out=[];for(let page=0;page<20;page++){const d=await api(`/v1/collections/${encodeURIComponent(slug)}/products?size=50&page=${page}`);out.push(...(d.results||[]).filter(p=>p.type!=='BUNDLE'));if(!d.paging||!d.paging.hasNextPage)break}
+ return out;
+}
 async function loadAll(){
- const out=[];for(let page=0;page<20;page++){const d=await api(`/v1/collections/${encodeURIComponent(S.cfg.collection)}/products?size=50&page=${page}`);out.push(...(d.results||[]).filter(p=>p.type!=='BUNDLE'));if(!d.paging||!d.paging.hasNextPage)break}
+ let out=[];try{out=await loadCol(S.cfg.collection)}catch(e){}
+ if(!out.length){ /* fall back to every collection in the shop */
+  const cs=await api('/v1/collections');const seen=new Set();
+  for(const c of (cs.results||[])){try{for(const p of await loadCol(c.slug))if(!seen.has(p.id||p.slug)){seen.add(p.id||p.slug);out.push(p)}}catch(e){}}
+ }
  return out;
 }
 
