@@ -22,7 +22,7 @@ const PIN={};
 const S={cfg:{checkout:'',currency:'USD',collection:'all'},products:[],slots:{},cart:null,ok:false};
 const api=async(p,body)=>{const r=await fetch('/api/fw?p='+encodeURIComponent(p),body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{});if(!r.ok)throw new Error('fw '+r.status);return r.json()};
 
-const imgs=p=>{const a=(p.images&&p.images.length?p.images:(p.variants||[]).flatMap(v=>v.images||[]));const seen=new Set();return a.filter(i=>i&&i.url&&!seen.has(i.url)&&seen.add(i.url))};
+const imgs=(p,vs)=>{const a=[...(p.images||[]),...(vs||p.variants||[]).flatMap(v=>v.images||[])];const seen=new Set();return a.filter(i=>i&&i.url&&!seen.has(i.url)&&seen.add(i.url))};
 const price=v=>v&&(v.unitPrice||v.price);
 const money=m=>{if(!m)return'';try{return new Intl.NumberFormat(undefined,{style:'currency',currency:m.currency||S.cfg.currency}).format(m.value)}catch{return m.value+' '+(m.currency||'')}};
 const minPrice=p=>{const ps=(p.variants||[]).map(price).filter(Boolean);return ps.sort((a,b)=>a.value-b.value)[0]};
@@ -51,7 +51,7 @@ async function loadAll(){
 }
 
 /* front photo, plus the second photo (the back) that fades in on hover */
-const pics=p=>{const [a,b]=imgs(p);if(!a)return'';return `<img src="${esc(a.url)}" alt="${esc(p.name)}" loading="lazy">`+(b?`<img class="back" src="${esc(b.url)}" alt="" loading="lazy">`:'')};
+const pics=p=>{const [a,b]=imgs(p);if(!a)return'';return `<img class="front" src="${esc(a.url)}" alt="${esc(p.name)}" loading="lazy">`+(b?`<img class="back" src="${esc(b.url)}" alt="" loading="lazy">`:'')};
 /* paint the page with real products */
 function paint(){
  if(!S.ok)return;
@@ -77,23 +77,31 @@ function openProduct(p){
  const colors=[...new Set(vs.map(v=>attr(v,'color')).filter(Boolean))],sizes=[...new Set(vs.map(v=>attr(v,'size')).filter(Boolean))];
  let color=colors[0]||'',size=sizes.length===1?sizes[0]:'';
  const pick=()=>vs.find(v=>(!colors.length||attr(v,'color')===color)&&(!sizes.length||attr(v,'size')===size))||(vs.length===1?vs[0]:null);
- sheet.innerHTML=`<button class="x" type="button" aria-label="Close">×</button><div class="sg"><div class="gal scroll">${ims.map(i=>`<img src="${esc(i.url)}" alt="${esc(p.name)}">`).join('')||'<div class="ph"></div>'}</div>
+ sheet.innerHTML=`<button class="x" type="button" aria-label="Close">×</button><div class="sg"><div class="gal"><div class="main" id="gm"></div><div class="th scroll" id="gt"></div></div>
   <div class="info"><h3>${esc(p.name)}</h3><p class="pr" id="pr"></p>
   ${colors.length>1?`<p class="lab">Colour</p><div class="opts" id="oc">${colors.map(c=>`<button type="button" data-c="${esc(c)}">${esc(c)}</button>`).join('')}</div>`:''}
   ${sizes.length?`<p class="lab">Size</p><div class="opts" id="os">${sizes.map(z=>`<button type="button" data-s="${esc(z)}">${esc(z)}</button>`).join('')}</div>`:''}
   <button class="pill add" id="add" type="button">Add to bag</button><p class="msg" id="msg" role="status"></p>
   <div class="desc">${p.description||''}</div></div></div>`;
- const upd=()=>{const v=pick();$$('#oc button',sheet).forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===color));
+ const gal=()=>{const cv=colors.length?vs.filter(v=>attr(v,'color')===color):vs;const list=(()=>{const seen=new Set(),out=[];for(const i of [...cv.flatMap(v=>v.images||[]),...(p.images||[])])if(i&&i.url&&!seen.has(i.url)){seen.add(i.url);out.push(i)}return out.length?out:ims})();
+  const show=k=>{const i=list[k];sheet.querySelector('#gm').innerHTML=i?`<img src="${esc(i.url)}" alt="${esc(p.name)}">`:'<div class="ph"></div>';$$('#gt button',sheet).forEach((b,j)=>b.setAttribute('aria-current',j===k))};
+  sheet.querySelector('#gt').innerHTML=list.length>1?list.map((i,k)=>`<button type="button" data-g="${k}" aria-label="Photo ${k+1}"><img src="${esc(i.url)}" alt="" loading="lazy"></button>`).join(''):'';
+  sheet._show=show;sheet._n=list.length;sheet._k=0;show(0)};
+ let lastColor=null;
+ const upd=()=>{if(color!==lastColor){lastColor=color;gal()}const v=pick();$$('#oc button',sheet).forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===color));
   $$('#os button',sheet).forEach(b=>{b.setAttribute('aria-pressed',b.dataset.s===size);const vv=vs.find(x=>attr(x,'size')===b.dataset.s&&(!colors.length||attr(x,'color')===color));b.disabled=!vv||!inStock(vv)});
   sheet.querySelector('#pr').textContent=money(price(v)||minPrice(p));const add=sheet.querySelector('#add');
   add.disabled=!v||!inStock(v);add.textContent=!v?'Choose a size':inStock(v)?'Add to bag':'Sold out'};
  sheet.onclick=async e=>{
   if(e.target===sheet||e.target.closest('.x'))return sheet.close();
+  const g=e.target.closest('[data-g]');if(g){sheet._k=+g.dataset.g;sheet._show(sheet._k)}
+  if(e.target.closest('#gm')&&sheet._n>1){sheet._k=(sheet._k+1)%sheet._n;sheet._show(sheet._k)}
   const c=e.target.closest('[data-c]'),z=e.target.closest('[data-s]');
   if(c){color=c.dataset.c;upd()}if(z){size=z.dataset.s;upd()}
   if(e.target.closest('#add')){const v=pick();if(!v)return;const m=sheet.querySelector('#msg');m.textContent='Adding…';
    try{await addToCart(v.id,1);m.textContent='Added to your bag.';setTimeout(()=>{sheet.close();openBag()},500)}catch{m.textContent='Could not add that. Try again in a moment.'}}
  };
+ sheet.onkeydown=e=>{if(sheet._n>1&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){sheet._k=(sheet._k+(e.key==='ArrowRight'?1:sheet._n-1))%sheet._n;sheet._show(sheet._k)}};
  upd();sheet.showModal();
 }
 document.addEventListener('click',e=>{const b=e.target.closest('.box.live');if(b){const p=S.slots[b.dataset.fwSlot];if(p)openProduct(p)}});

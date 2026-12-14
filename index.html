@@ -75,7 +75,9 @@ nav.tabs a:hover{color:var(--mute)}
 .card .im.photo img{width:100%;height:100%;object-fit:cover}
 .box.live .im,.card .im.photo{position:relative}
 .im img.back{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s ease}
+.im img.front{transition:opacity .35s ease}
 .box.live:hover .im img.back,.card:hover .im img.back,.box.live:focus-visible .im img.back{opacity:1}
+.box.live:hover .im:has(.back) img.front,.card:hover .im:has(.back) img.front,.box.live:focus-visible .im:has(.back) img.front{opacity:0}
 .box.live:hover .im img,.card:hover .im.photo img{transform:none}
 .box.live .im{display:grid;place-items:center;overflow:hidden}
 .box.live .im img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
@@ -86,8 +88,13 @@ dialog::backdrop{background:#0009}
 .x{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:0;background:var(--tile);color:var(--ink);font-size:24px;line-height:1;z-index:2}
 .sheet{width:min(1040px,100vw);max-width:100vw;border-radius:0}
 .sg{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
-.gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;background:var(--tile)}
-.gal img,.gal .ph{flex:none;width:100%;aspect-ratio:4/5;object-fit:cover;scroll-snap-align:start}
+.gal{background:var(--bg);min-width:0}
+.gal .main{background:var(--tile);aspect-ratio:4/5;cursor:pointer}
+.gal .main img,.gal .ph{width:100%;height:100%;object-fit:cover;display:block}
+.gal .th{display:flex;gap:8px;padding:8px}
+.gal .th button{flex:none;width:68px;aspect-ratio:4/5;padding:0;border:2px solid transparent;background:var(--tile);border-radius:6px;overflow:hidden}
+.gal .th button[aria-current=true]{border-color:var(--ink)}
+.gal .th img{width:100%;height:100%;object-fit:cover}
 .info{padding:28px 24px;display:flex;flex-direction:column;gap:10px}
 .info h3{font-size:clamp(30px,3.4vw,44px);padding-right:44px}
 .info .pr{font-size:18px;font-weight:600}
