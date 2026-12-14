@@ -70,6 +70,29 @@ function paint(){
  });
 }
 
+/* product details: Fourthwall's own info (materials, returns, size guide) plus Hearthline care */
+const ALLOW=new Set(['P','UL','OL','LI','STRONG','B','EM','I','BR','TABLE','THEAD','TBODY','TR','TH','TD','H4','H5','SPAN','IMG']);
+function clean(html){
+ if(!html)return'';const d=new DOMParser().parseFromString(String(html),'text/html');
+ const walk=n=>{for(const c of [...n.childNodes]){if(c.nodeType===1){if(/^(SCRIPT|STYLE|IFRAME|OBJECT|TEMPLATE)$/.test(c.tagName)){c.remove();continue}if(!ALLOW.has(c.tagName)){c.replaceWith(...c.childNodes);continue}
+  for(const a of [...c.attributes])if(!(c.tagName==='IMG'&&a.name==='src'&&/^https:/.test(a.value))&&!(a.name==='colspan'||a.name==='rowspan'))c.removeAttribute(a.name);walk(c)}else if(c.nodeType!==3)c.remove()}};
+ walk(d.body);return d.body.innerHTML;
+}
+const CARE=`<ul><li>Turn inside out and machine wash cold (30°C / 86°F) with similar colours.</li><li>Use a mild detergent. No bleach or fabric softener.</li><li>Line dry for best results, or tumble dry on low.</li><li>Iron inside out on low heat. Never iron directly on the print.</li><li>Do not dry clean.</li><li>Fleece pieces can shed a little lint at first, so wash them separately the first few times.</li></ul>`;
+function fitLine(p){const t=(p.additionalInformation||[]).map(x=>x.bodyHtml||'').join(' ').toLowerCase();return /boxy/.test(t)?'Boxy fit: wide and slightly cropped. Take your usual size for the boxy look, or size down for a closer fit.':/relaxed/.test(t)?'Relaxed fit: roomy through the body. Take your usual size.':/regular/.test(t)?'Regular fit: true to size. Size up for a looser fit.':''}
+function extras(p,sizes){
+ const info=p.additionalInformation||[],get=t=>info.find(x=>x.type===t),det=get('MORE_DETAILS'),ret=get('GUARANTEE_AND_RETURNS');
+ const sg=p.sizeGuide,sgHtml=sg?(typeof sg==='string'?clean(sg):clean(sg.bodyHtml||sg.html||'')+(sg.imageUrl||sg.image?.url?`<img src="${esc(sg.imageUrl||sg.image.url)}" alt="Size chart">`:'')):'';
+ const fit=fitLine(p);
+ const rows=[
+  ['Size & fit',(sgHtml||'')+(fit?`<p>${esc(fit)}</p>`:'')+(sizes.length?`<p>Available in ${esc(sizes.join(', '))}.</p>`:'')+(sgHtml?'':'<p>Measure a piece you love lying flat and compare. Need help choosing? Get in touch before you order.</p>'),true],
+  ['Materials & details',det?clean(det.bodyHtml):'',false],
+  ['Washing & care',CARE,false],
+  [ret?ret.title||'Quality guarantee & returns':'',ret?clean(ret.bodyHtml):'',false],
+  ...info.filter(x=>x!==det&&x!==ret&&x.bodyHtml).map(x=>[x.title||'More',clean(x.bodyHtml),false])
+ ].filter(r=>r[0]&&r[1]);
+ return `<div class="acc">${rows.map(([t,b,o])=>`<details${o?' open':''}><summary>${esc(t)}</summary><div class="ab">${b}</div></details>`).join('')}</div>`;
+}
 /* product sheet */
 const sheet=document.createElement('dialog');sheet.className='sheet';document.body.appendChild(sheet);
 function openProduct(p){
@@ -82,7 +105,7 @@ function openProduct(p){
   ${colors.length>1?`<p class="lab">Colour</p><div class="opts" id="oc">${colors.map(c=>`<button type="button" data-c="${esc(c)}">${esc(c)}</button>`).join('')}</div>`:''}
   ${sizes.length?`<p class="lab">Size</p><div class="opts" id="os">${sizes.map(z=>`<button type="button" data-s="${esc(z)}">${esc(z)}</button>`).join('')}</div>`:''}
   <button class="pill add" id="add" type="button">Add to bag</button><p class="msg" id="msg" role="status"></p>
-  <div class="desc">${p.description||''}</div></div></div>`;
+  <div class="desc">${clean(p.description)}</div>${extras(p,sizes)}</div></div>`;
  const gal=()=>{const cv=colors.length?vs.filter(v=>attr(v,'color')===color):vs;const list=(()=>{const seen=new Set(),out=[];for(const i of [...cv.flatMap(v=>v.images||[]),...(p.images||[])])if(i&&i.url&&!seen.has(i.url)){seen.add(i.url);out.push(i)}return out.length?out:ims})();
   const show=k=>{const i=list[k];sheet.querySelector('#gm').innerHTML=i?`<img src="${esc(i.url)}" alt="${esc(p.name)}">`:'<div class="ph"></div>';$$('#gt button',sheet).forEach((b,j)=>b.setAttribute('aria-current',j===k))};
   sheet.querySelector('#gt').innerHTML=list.length>1?list.map((i,k)=>`<button type="button" data-g="${k}" aria-label="Photo ${k+1}"><img src="${esc(i.url)}" alt="" loading="lazy"></button>`).join(''):'';
