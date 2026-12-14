@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hearthline website</title>
+<meta name="claude:search" content="Storefront website for Hearthline, a heritage streetwear brand whose first collection is five volumes: Ireland, Italy, Japan, Greece and Scotland. Clean white sportswear-store layout with bold condensed uppercase headlines, black pill buttons, grey product tiles and full-bleed colour blocks, with scroll animations and a tab per volume holding its story and three sets of hoodie, shirt and pants.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f5f5f5);--mute:light-dark(#707072,#9e9ea0);--tile:light-dark(#f5f5f5,#1b1b1b);--line:light-dark(#e5e5e5,#2a2a2a);
+--acc:#111;--f:Archivo,'Helvetica Neue',Arial,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:110px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--f);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img,svg{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{margin:0;font-weight:800;font-stretch:72%;text-transform:uppercase;line-height:.9;letter-spacing:-.005em}
+p{margin:0}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.pad{padding-inline:max(3vw,16px)}
+.sec{padding-block:clamp(48px,7vw,96px)}
+.scroll{overflow-x:auto;scrollbar-width:none}.scroll::-webkit-scrollbar{display:none}
+.pill{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 22px;border-radius:99px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:500;font-size:15px;border:0;transition:opacity .2s}
+.pill:hover{opacity:.75}
+.pill.w{background:#fff;color:#111}
+.pill.o{background:none;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+.eyebrow{font-weight:500;font-size:15px}
+.hd{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.hd h2{font-size:clamp(34px,4.6vw,60px)}
+.hd a{font-weight:500;font-size:15px}
+
+/* header */
+.bar{background:var(--tile);text-align:center;font-size:13px;font-weight:500;padding:9px 16px}
+header.site{position:sticky;top:0;z-index:20;background:var(--bg)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px}
+.logo{display:block;width:clamp(140px,15vw,176px)}
+.logo img{width:100%;height:auto}
+.wm-d{display:none!important}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .wm-l{display:none!important}:root:not([data-theme=light]) .wm-d{display:block!important}}
+:root[data-theme=dark] .wm-l{display:none!important}:root[data-theme=dark] .wm-d{display:block!important}
+nav.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line)}
+nav.tabs a{flex:none;display:flex;align-items:center;min-height:46px;padding:0 12px;font-size:15px;font-weight:500;text-decoration:none;border-bottom:2px solid transparent;white-space:nowrap}
+nav.tabs a:first-child{padding-left:0}
+nav.tabs a[aria-current=page]{border-color:var(--ink)}
+nav.tabs a:hover{color:var(--mute)}
+.bag{font-size:15px;font-weight:500;text-decoration:none;white-space:nowrap}
+#prog{position:absolute;left:0;bottom:0;height:2px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--ink)}
+
+/* hero */
+.hero,.vhero{position:relative;overflow:hidden;min-height:min(86vh,820px);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:end}
+.hero{background:#111;color:#fff}
+.hero .art,.vhero .art{grid-column:2;grid-row:1;align-self:center;justify-self:center;width:auto;height:min(78vh,720px);max-width:100%;object-fit:contain;will-change:transform}
+.hero .txt,.vhero .txt{grid-column:1;grid-row:1;position:relative;padding-block:clamp(32px,5vw,64px)}
+.hero .eyebrow{color:#cfcfcf;margin-bottom:12px}
+.hero h1{font-size:clamp(60px,9.4vw,160px);line-height:.85}
+.hero p{max-width:28em;margin-top:18px;font-size:17px;color:#e5e5e5}
+.hero .cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+
+/* hero logo */
+.hero .sym{display:grid;justify-items:center;gap:28px;height:auto;width:min(34vw,460px)}
+.hero .sym svg{width:78%;height:auto}
+.hero .sym img{width:100%;height:auto}
+/* chips */
+.chips{display:flex;gap:8px;margin-bottom:20px}
+.chips button{flex:none;min-height:40px;padding:0 18px;border-radius:99px;border:0;background:var(--tile);color:var(--ink);font-weight:500;font-size:15px}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+
+/* store */
+.box.live{cursor:pointer}
+.box.live .im{display:grid;place-items:center;overflow:hidden}
+.box.live .im img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.box.live:hover .im img{transform:scale(1.04)}
+.soon.price{color:var(--ink)}
+dialog{border:0;padding:0;background:var(--bg);color:var(--ink);max-height:100dvh}
+dialog::backdrop{background:#0009}
+.x{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:0;background:var(--tile);color:var(--ink);font-size:24px;line-height:1;z-index:2}
+.sheet{width:min(1040px,100vw);max-width:100vw;border-radius:0}
+.sg{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+.gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;background:var(--tile)}
+.gal img,.gal .ph{flex:none;width:100%;aspect-ratio:4/5;object-fit:cover;scroll-snap-align:start}
+.info{padding:28px 24px;display:flex;flex-direction:column;gap:10px}
+.info h3{font-size:clamp(30px,3.4vw,44px);padding-right:44px}
+.info .pr{font-size:18px;font-weight:600}
+.info .lab{font-weight:600;margin-top:8px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts button{min-width:56px;min-height:44px;padding:0 14px;border-radius:8px;border:1.5px solid var(--line);background:none;color:var(--ink);font-weight:500}
+.opts button[aria-pressed=true]{border-color:var(--ink)}
+.opts button:disabled{opacity:.35;text-decoration:line-through}
+.add{margin-top:12px;min-height:52px;width:100%}
+.add:disabled{opacity:.4}
+.msg{color:var(--mute);min-height:1.5em}
+.desc{color:var(--mute);font-size:15px}
+.bag-d{margin:0 0 0 auto;height:100dvh;width:min(440px,100vw);max-width:100vw;position:fixed;inset:0 0 0 auto;padding:20px;display:flex;flex-direction:column}
+.bag-d:not([open]){display:none}
+.bh{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.bh h3{font-size:36px}.bh .x{position:static}
+.bl{list-style:none;margin:0;padding:0;overflow:auto;flex:1}
+.bl li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.bi{aspect-ratio:4/5;background:var(--tile);overflow:hidden}.bi img{width:100%;height:100%;object-fit:cover}
+.bl b{display:block;font-weight:600}.bl span{display:block;color:var(--mute);font-size:15px}
+.q{display:flex;align-items:center;gap:6px;margin-top:8px}
+.q button{min-width:36px;min-height:36px;border-radius:99px;border:1px solid var(--line);background:none;color:var(--ink)}
+.q em{font-style:normal;min-width:20px;text-align:center}
+.q .rm{border:0;text-decoration:underline;color:var(--mute);margin-left:auto}
+.bf{padding-top:14px;display:grid;gap:10px}
+.bf p{display:flex;justify-content:space-between}
+.bf .pill{min-height:52px}
+.small{color:var(--mute);font-size:14px}
+.empty{color:var(--mute);margin:20px 0}
+@media(max-width:820px){.sg{grid-template-columns:1fr}.sheet{margin:auto 0 0;width:100vw;max-height:92dvh;overflow:auto}}
+/* set cards (product-card style) */
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.card{text-decoration:none;display:block}
+.card .im{aspect-ratio:1;background:var(--tile);overflow:hidden;display:grid;place-items:center}
+.card .im img{width:78%;height:auto;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.card:hover .im img{transform:scale(1.04)}
+.card h3{font:500 16px/1.4 var(--f);text-transform:none;margin-top:12px}
+.card p{color:var(--mute);font-size:15px}
+.card .soon{color:#b4461f;font-weight:500;font-size:15px;margin-top:2px}
+
+/* manifesto */
+.mani p.big{font-weight:800;font-stretch:72%;text-transform:uppercase;font-size:clamp(36px,5.6vw,84px);line-height:.95;max-width:15em}
+.mani p.big span{transition:opacity .2s}
+.mani small{display:block;margin-top:22px;color:var(--mute);font-size:16px}
+
+/* rail */
+.rail{position:relative;height:440vh}
+.pin{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+.rail .hd{position:absolute;top:clamp(120px,15vh,150px);left:max(3vw,16px);right:max(3vw,16px);margin:0}
+.rail .count{font-weight:500;font-size:15px;color:var(--mute);font-variant-numeric:tabular-nums}
+.track{display:flex;gap:12px;padding:clamp(200px,26vh,230px) max(3vw,16px) 24px;will-change:transform}
+.panel{flex:none;width:min(78vw,480px);height:min(60vh,600px);background:var(--c);color:#fff;position:relative;overflow:hidden;text-decoration:none;display:flex;flex-direction:column;justify-content:space-between;padding:22px}
+.panel .no{font-weight:500;font-size:15px;position:relative}
+.panel h3{font-size:clamp(56px,7.4vw,104px);position:relative}
+.panel .row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:16px;position:relative}
+.panel .row span{font-size:15px;color:#ffffffd0}
+.panel .row .pill{color:#111;flex:none}
+.panel .big{position:absolute;right:-6%;top:-4%;font-weight:900;font-stretch:62%;font-size:clamp(220px,30vw,400px);line-height:.8;color:#ffffff1a}
+.panel img{position:absolute;right:-8%;top:-2%;height:78%;width:auto;max-width:none;opacity:.95}
+
+/* numbers */
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.nums div{background:var(--tile);padding:22px}
+.nums b{display:block;font-weight:900;font-stretch:62%;font-size:clamp(84px,12vw,180px);line-height:.85}
+.nums span{display:block;margin-top:12px;font-weight:600}
+.nums small{display:block;color:var(--mute);font-size:15px}
+
+/* shop band */
+.fw{background:#111;color:#fff;text-align:center}
+.fw h2{font-size:clamp(44px,7vw,110px)}
+.fw p{color:#cfcfcf;margin:16px auto 24px;max-width:32em}
+
+/* volume view */
+.vhero{background:var(--c);color:#fff}
+.vhero .big{position:absolute;right:-2%;top:-6%;font-weight:900;font-stretch:62%;font-size:clamp(260px,40vw,620px);line-height:.8;color:#ffffff14;will-change:transform}
+.vhero .eyebrow{color:#ffffffd0;margin-bottom:10px}
+.vhero h1{font-size:clamp(76px,12vw,210px);line-height:.82}
+.vhero p{max-width:30em;margin-top:18px;font-size:17px;color:#ffffffeb}
+.vhero .cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+
+.ch{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,64px);align-items:start;padding-block:clamp(32px,5vw,64px);border-top:1px solid var(--line)}
+.ch .im{aspect-ratio:4/5;background:#111;display:grid;place-items:center;position:sticky;top:130px;overflow:hidden}
+.ch .im img{width:86%;height:auto}
+.ch .im.ph{background:var(--tile)}
+.ch .im.ph span{color:var(--mute);font-weight:500}
+.ch .eyebrow{color:var(--mute)}
+.ch h3{font-size:clamp(56px,7vw,104px);margin-top:8px}
+.ch .gl{font-weight:500;font-size:18px;margin-top:10px}
+.ch .src{color:var(--mute);margin-top:4px}
+.ch p.tx{font-size:17px;margin-top:18px;max-width:34em}
+.ch p.note{font-size:15px;color:var(--mute);margin-top:20px;padding:16px;background:var(--tile);max-width:34em}
+.intro-l{font-size:clamp(20px,2vw,24px);font-weight:500;max-width:34em}
+
+.set{margin-top:clamp(32px,4vw,56px)}
+.set .sh{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.set .sh h3{font-size:clamp(32px,3.6vw,48px)}
+.set .sh span{color:var(--mute);font-weight:500}
+.pieces{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.box .im{aspect-ratio:4/5;background:var(--tile)}
+.box h4{margin:12px 0 0;font-weight:500;font-size:16px}
+.box p{color:var(--mute);font-size:15px}
+.box .soon{color:#b4461f;font-weight:500;font-size:15px}
+
+.next{display:block;text-decoration:none;background:var(--c);color:#fff}
+.next .in{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.next strong{display:block;font-weight:800;font-stretch:72%;text-transform:uppercase;font-size:clamp(48px,8vw,128px);line-height:.85;margin-top:10px}
+.next .arr{font-size:clamp(40px,6vw,90px);font-weight:800;transition:transform .4s}
+.next:hover .arr{transform:translateX(12px)}
+
+footer{background:#111;color:#fff;padding-block:48px 32px}
+footer .g{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,1fr));gap:32px}
+footer .logo{width:180px}
+footer h4{margin:0 0 12px;font-weight:600;font-size:15px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px;color:#9e9ea0;font-size:15px}
+footer ul a{text-decoration:none}footer ul a:hover{color:#fff}
+footer .legal{margin-top:40px;font-size:13px;color:#7e7e80}
+
+/* reveal */
+.js .rv{opacity:0;transform:translateY(32px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--d,0)*80ms)}
+.js .rv.in{opacity:1;transform:none}
+[hidden]{display:none!important}
+
+@media(max-width:820px){
+ .nums,.ch,footer .g{grid-template-columns:1fr}
+ .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .hero .sym{width:min(60vw,300px);gap:18px}
+ .ch .im{position:static}
+ .hero,.vhero{grid-template-columns:1fr;min-height:0}
+ .hero .art,.vhero .art{grid-column:1;grid-row:1;height:auto;width:min(70vw,340px);margin-top:28px}
+ .hero .txt,.vhero .txt{grid-row:2}
+ .bag{display:none}
+}
+@media(max-width:520px){.pieces{grid-template-columns:repeat(3,minmax(130px,1fr));overflow-x:auto;scroll-snap-type:x mandatory}.pieces .box{scroll-snap-align:start}}
+@media(prefers-reduced-motion:reduce){
+ *{transition:none!important}
+ .js .rv{opacity:1;transform:none}
+ .rail{height:auto}.pin{position:static;height:auto}.rail .hd{position:static;margin:56px max(3vw,16px) 0}
+ .track{padding-top:24px;overflow-x:auto;scroll-snap-type:x mandatory;transform:none!important}.panel{scroll-snap-align:start}
+}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<div class="bar">The first collection: five volumes, one drop.</div>
+<header class="site">
+  <div class="top pad">
+    <a class="logo" href="#home" aria-label="Hearthline home"><img class="wm-l" src="assets/hearthline-wordmark-peat.svg" alt="Hearthline" width="9064" height="1018"><img class="wm-d" src="assets/hearthline-wordmark-cream-ember.svg" alt="" width="9064" height="1018"></a>
+    <a class="bag" href="#shop" data-jump data-cart>Bag (0)</a>
+  </div>
+  <nav class="tabs scroll pad" id="tabs" aria-label="Volumes"></nav>
+  <div id="prog"></div>
+</header>
+
+<main id="home-view">
+  <section class="hero">
+    <div class="art sym" id="hart" aria-hidden="true"><svg viewBox="0 0 100 100"><path d="M17 97 V58 Q17 27 50 5 Q83 27 83 58 V97" fill="none" stroke="#fff" stroke-width="4.2"/><path d="M8 97 H92" stroke="#fff" stroke-width="3.6"/><path d="M50 88 C36 85 31 72 38 61 C42 55 45 49 43 40 C53 46 57 56 55 65 C59 63 61 58 61 52 C69 60 70 74 63 83 C60 86 55 88 50 88 Z M50 84 C45 82 43 76 46 71 C48 68 49 65 48 61 C54 66 56 73 54 79 C53 82 52 83 50 84 Z" fill="#C7703F" fill-rule="evenodd"/></svg><img src="assets/hearthline-wordmark-cream-ember.svg" alt="" width="9064" height="1018"></div>
+    <div class="txt pad">
+      <div class="eyebrow">The first collection · Five volumes, one drop</div>
+      <h1>Wear where you come from.</h1>
+      <p>Heritage streetwear from five homelands, all released together. Every volume is a story and three full sets: hoodie, shirt and pants.</p>
+      <div class="cta"><a class="pill w" href="#shop" data-jump>Shop the collection</a><a class="pill o" href="#rail" id="toRail">Explore the volumes</a></div>
+    </div>
+  </section>
+
+  <section class="sec pad" id="shop">
+    <div class="hd rv"><h2>Shop the collection</h2><span style="color:var(--mute);font-weight:500">15 sets · 45 pieces</span></div>
+    <div class="chips scroll rv" id="chips"></div>
+    <div class="cards" id="cards"></div>
+  </section>
+
+  <section class="sec pad mani" id="mani">
+    <p class="big" id="words">Hearthline starts at the hearth, the fire every family gathered around, and follows the line back. One homeland per volume. Its land, its craft, its people.</p>
+    <small class="rv">Hearth + lineage. That's the name, and the whole idea.</small>
+  </section>
+
+  <section class="rail" id="rail" aria-label="The five volumes">
+    <div class="pin">
+      <div class="hd"><h2>The first collection</h2><span class="count" id="count">001 / 005</span></div>
+      <div class="track" id="track"></div>
+    </div>
+  </section>
+
+  <section class="sec pad">
+    <div class="hd rv"><h2>How every volume is built</h2></div>
+    <div class="nums">
+      <div class="rv" style="--d:0"><b data-n="5">5</b><span>Volumes</span><small>One homeland each</small></div>
+      <div class="rv" style="--d:1"><b data-n="15">15</b><span>Sets</span><small>Three per volume</small></div>
+      <div class="rv" style="--d:2"><b data-n="45">45</b><span>Pieces</span><small>Hoodie, shirt and pants in every set</small></div>
+    </div>
+  </section>
+
+  <section class="sec pad fw">
+    <div class="rv">
+      <h2>Five volumes. One drop.</h2>
+      <p>Ireland, Italy, Japan, Greece and Scotland release together, and every piece is sold right here. Read the stories now and pick your sets before launch.</p>
+      <a class="pill w" href="#shop" data-jump>Shop the collection</a>
+    </div>
+  </section>
+</main>
+
+<main id="vol-view" hidden></main>
+
+<footer class="pad">
+  <div class="g">
+    <div><a class="logo" href="#home"><img src="assets/hearthline-wordmark-cream-ember.svg" alt="Hearthline" width="9064" height="1018"></a></div>
+    <div><h4>The first collection</h4><ul id="flinks"></ul></div>
+    <div><h4>Shop</h4><ul><li><a href="#shop" data-jump>Shop the collection</a></li><li><a href="#shop" data-jump>Bag</a></li><li>Launching soon</li></ul></div>
+  </div>
+  <div class="legal">© 2026 Hearthline. Garment photos are placeholders until the pieces are made.</div>
+</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* Fourthwall hook: this site is the storefront; Fourthwall makes and fulfils the products behind it.
+   When connected, map each slot (vol-001/set-1/hoodie and so on, carried by every box as data-fw-slot)
+   to its Fourthwall product, and point the bag ([data-cart]) at Fourthwall checkout. */
+const FOURTHWALL={storeUrl:'',products:{}};
+
+const V=[
+{
+"id": "vol-001",
+"n": "001",
+"c": "Ireland",
+"aka": "Éire",
+"a": "#1E5B3A",
+"art": [
+"art/set1-snath",
+"art/set2-duchas",
+"art/set3-solas"
+],
+"lede": "Three sets, each built on one piece of documented Irish heritage: a knit, a stone and the light.",
+"intro": "Volume 001 is told in three chapters, one for each set. We kept to what historians can stand behind, and say so where the legend runs ahead of the record.",
+"ch": [
+[
+"Snáth",
+"thread",
+"The Aran knit of Oileáin Árann, the Aran Islands off Galway",
+[
+"The Aran jumper is younger and more human than the legend sold with it. Historians date it to the 1890s to 1930s, when island women took the fisherman’s gansey and made it their own: thicker undyed báinín wool, and whole bodies of cables, honeycomb, diamonds and moss stitch, each knitter combining them her own way.",
+"It went from island kitchens to Dublin shops in the 1930s and to America in the 1950s. Snáth honours that: not ancient magic, but generations of knowledge passed from hand to hand."
+],
+"We don’t claim that each family had its own pattern, or that patterns identified drowned fishermen. Both ideas came from 1950s and 1960s marketing and have been set aside by knitting historians."
+],
+[
+"Dúchas",
+"that which is inherited",
+"Ogham, Ireland’s earliest writing, carved on standing stones in the 5th and 6th centuries",
+[
+"About 400 Ogham stones survive, more than 330 of them in Ireland, most in Kerry, Cork and Waterford. They are carved along the stone’s edge and read from the bottom up.",
+"Most of them do one thing: name a person and the line they came from. The usual formula is X MAQI Y, “X, son of Y.” These stones are Ireland’s oldest family records. The Irish word dúchas means heritage, birthright, your native place and your inborn nature. That is what Hearthline is about."
+],
+"The print carries the word DUCHAS in correct Ogham along the stone’s edge, read bottom to top. Ogham has no accents, so the caption carries the fada."
+],
+[
+"Solas",
+"light",
+"Brú na Bóinne (Newgrange), Co. Meath, a passage tomb built about 3200 BC",
+[
+"For a few mornings around the winter solstice, Grianstad an Gheimhridh, the rising sun shines through a roof-box above the entrance and lights the passage and chamber for about 17 minutes. People built that over five thousand years ago to carry light into the darkest day of the year.",
+"Inside are carved spirals, including the famous triple spiral. It is older than Stonehenge and the Pyramids of Giza, and it is the original Irish hearth: light that comes back every year."
+],
+"The spirals are Neolithic, about 2,500 years older than the Celts, so we call them carved at Brú na Bóinne, not Celtic. Our triple spiral is drawn for Hearthline, not traced from the stone."
+]
+]
+},
+{
+"id": "vol-002",
+"n": "002",
+"c": "Italy",
+"aka": "Italia",
+"a": "#A4472A",
+"art": [
+"art/set1-bottega",
+"art/set2-radici",
+"art/set3-luce"
+],
+"lede": "Three sets, each built on one piece of documented Italian heritage: a workshop, a grove and a dome full of light.",
+"intro": "Volume 002 is coloured terracotta, which is literally fired Italian earth: terra cotta, “baked earth.” Three chapters, one for each set.",
+"ch": [
+[
+"Bottega",
+"workshop",
+"The maiolica workshops of Faenza, in Emilia-Romagna",
+[
+"In the Renaissance, Faenza’s potters were so good that their town gave its name to a whole craft: across Europe, tin-glazed pottery is still called faience. The work came out of the bottega, the family workshop where masters trained apprentices and skills passed down the line.",
+"One of Faenza’s signature 15th-century patterns is the penna di pavone, the peacock-feather eye, painted in rows around jars and plates from about 1470. Bottega honours the workshop itself: generations of hands at the same bench."
+],
+"We call the feather a pattern Faenza painters loved, not a symbol with a secret meaning; museums record the pattern but not a documented symbolism. Our plate is drawn for Hearthline, not copied from a museum piece."
+],
+[
+"Radici",
+"roots",
+"The ancient olive groves and dry-stone walls of Puglia",
+[
+"In Puglia some olive trees are many centuries old, their trunks twisted and split with age, and the region protects its monumental olives by law. The groves are bounded by muretti a secco: stones stacked by hand with no mortar, a skill passed from builder to builder. In 2018 UNESCO added the art of dry-stone walling to its list of Intangible Cultural Heritage, shared by Italy and seven other countries.",
+"Since 2013 the Xylella fastidiosa bacterium has killed millions of Puglia’s olive trees, and farmers are now replanting. Radici is about what holds a family in place: roots, and walls built by hand."
+],
+"The tree is an original drawing, not a portrait of one famous olive."
+],
+[
+"Luce",
+"light",
+"The Pantheon, Rome, completed around 125 AD under Hadrian",
+[
+"The Pantheon’s dome is 43.2 m across. For over 1,300 years it was the largest dome in the world, and it is still the largest unreinforced concrete dome. Its only light comes from the oculus, a 9 m opening at the top, open to the sky.",
+"Inside, five rings of 28 coffers step back as they rise, and through the day a disc of sunlight moves across them and the floor. Like Newgrange in Volume 001, it is light carried into a building by design: the hearth idea in stone."
+],
+"Some researchers propose that the midday sun lights the doorway on 21 April, Rome’s traditional founding day. That is a theory, not settled fact. The Pantheon has been a church since the 7th century; we show only the architecture."
+]
+]
+},
+{
+"id": "vol-003",
+"n": "003",
+"c": "Japan",
+"aka": "Nihon · 日本",
+"a": "#22345C",
+"art": [
+"art/set1-sashiko",
+"art/set2-irori",
+"art/set3-aizome"
+],
+"lede": "Three sets from the everyday heritage of Japanese households: the stitching, the hearth and the dye.",
+"intro": "Volume 003 follows ordinary farming and working homes rather than the court. Each print sets Japanese text in vertical columns, top to bottom, the traditional way.",
+"ch": [
+[
+"Sashiko",
+"刺し子 · little stabs",
+"Running-stitch needlework of rural Japan, above all the north-east (Tōhoku)",
+[
+"Sashiko began in the Edo period (1603–1867) as a way to make cloth last. In farming households, women layered worn homespun cloth and stitched it together with thousands of small running stitches, so a garment could be reinforced, mended and kept warm through northern winters.",
+"Regional styles grew from it, such as kogin-zashi in Tsugaru, where white cotton thread was stitched into indigo hemp. Some motifs carried wishes: the asa-no-ha (hemp leaf) was often stitched on children’s clothing, in the hope they would grow straight and strong like hemp."
+],
+"Sashiko is a working craft of ordinary people, not a court art. We present the hemp-leaf wish as a hope people stitched in, not as a magic charm."
+],
+[
+"Irori",
+"囲炉裏 · the sunken hearth",
+"The square fire pit at the centre of the traditional farmhouse (minka)",
+[
+"For centuries the irori was the hearth of the Japanese house. It heated the room, cooked the meals, lit the house, dried clothes and smoked food. Above it hung the jizaikagi, an adjustable pot-hook held by a crossbar often carved as a fish, with a cast-iron kettle below.",
+"Every member of the family had a set place around the fire. The irori stayed at the heart of rural life into the 1960s, until modern heating replaced it. It is, quite literally, the Japanese hearth, which is why it sits at the centre of this volume."
+],
+"It is often said the fish crossbar protects against fire because it is a water creature; the sources we checked don’t confirm it. The seating rules also reflected a strict household hierarchy, so we describe them without romanticising them."
+],
+[
+"Aizome",
+"藍染 · indigo dyeing",
+"Japanese indigo, above all Awa-ai from Tokushima on Shikoku",
+[
+"Indigo reached Japan around 1,400 years ago and was first a colour of the court. In the Edo period, as cotton spread, it became the colour of ordinary people: work clothes, shop curtains, futon covers.",
+"In Tokushima the leaves of tade-ai are composted for about 100 days into sukumo, then fermented in a vat. Cloth comes out green and turns blue in the air, deeper with every dip, from kamenozoki (“a peek into the vat”) to kachi, almost black. In the 1870s the chemist R. W. Atkinson saw so much of it he called it “Japan blue.”"
+],
+"Shade names vary between workshops, so the six on the print are an illustration, not a standard. We never imply a printed garment is indigo-dyed."
+]
+]
+},
+{
+"id": "vol-004",
+"n": "004",
+"c": "Greece",
+"aka": "Ελλάδα",
+"a": "#1F5A91",
+"art": [
+"art/set1-maiandros",
+"art/set2-kentima",
+"art/set3-elia"
+],
+"lede": "The Greek word for hearth, εστία, also means home. Three sets, each built on one documented piece of Greek heritage.",
+"intro": "Hearthline means the same thing in English as estía does in Greek, so this volume fits the brand easily. Three chapters, one for each set.",
+"ch": [
+[
+"ΜΑΙΑΝΔΡΟΣ",
+"Maíandros · meander",
+"Geometric-period pottery from Athens, about 900–700 BC",
+[
+"The meander takes its name from the Maeander, a winding river in Asia Minor. Potters in Geometric Athens painted it in bands with zigzags, lozenges, circles and friezes of grazing deer.",
+"Their biggest pots, the great kraters and amphorae of the Dipylon cemetery, stood on graves as markers, so they were family memorials. A single unbroken line that keeps turning back and moving forward is a good image for a family line."
+],
+"The meander as “eternity” is a modern reading, not an ancient one. We always draw it as a continuous band, never as an isolated boxed unit, which an extremist party once used as an emblem."
+],
+[
+"ΚΕΝΤΗΜΑ",
+"Kéntima · embroidery",
+"The embroidery of Skyros, in the Northern Sporades",
+[
+"For centuries, Greek island women embroidered their own households: bridal cushions, bed curtains, towels and covers, with skills passed from mother to daughter.",
+"Skyros is famous for it. Its 17th- and 18th-century pieces, now in the Benaki Museum, the V&A and the Fitzwilliam, are covered with ships under full sail among birds and flowers. A Skyrian bride brought them into her new home. For an island people the ship meant trade, departure and return."
+],
+"Skyros embroidery uses several stitches; our cross-stitch grid is a readable homage, not the island’s exact technique. We left out motifs with religious or protective meaning, such as the rooster."
+],
+[
+"ΕΛΙΑ",
+"Eliá · the olive",
+"The olive tree of Vouves, in Chania, Crete",
+[
+"In Ano Vouves there is an olive tree at least 2,000 years old by tree-ring analysis, and perhaps 4,000 by University of Crete estimates. It has been a protected natural monument since 1997, it still bears fruit, and its branches crowned victors at the Athens 2004 Olympics.",
+"The olive harvest, the liomázoma, runs from about November into winter, and families go back to their grandparents’ groves to spread the nets. Eliá is about something planted by people you never met, still feeding the family."
+],
+"The drawing is an original olive tree, not a portrait of the Vouves tree, and we show a living branch, never the Olympic wreath."
+]
+]
+},
+{
+"id": "vol-005",
+"n": "005",
+"c": "Scotland",
+"aka": "Alba",
+"a": "#56395F",
+"art": [
+"art/set1-luadh",
+"art/set2-teallach",
+"art/set3-fir-chlis"
+],
+"lede": "Three sets, named in two of Scotland’s own languages: Gaelic and the Scots of the Northern Isles.",
+"intro": "Volume 005 goes from island cloth, to the oldest hearths in the north, to the lights in the winter sky. Three chapters, one for each set.",
+"ch": [
+[
+"Luadh",
+"waulking",
+"The hand-woven tweed of the Outer Hebrides, and the waulking that finished it",
+[
+"New-woven tweed was loose and open. To make it dense and weather-proof, the women of a township gathered round a long board and waulked it: soaking it, beating it and passing it round for hours.",
+"They kept time with òrain luaidh, waulking songs. One woman sang the verse and everyone joined the chorus, quickening as the cloth tightened. Working waulkings died out around the 1950s, but the songs are still sung in the islands and in Cape Breton, Nova Scotia, where Gaelic emigrants carried them."
+],
+"This is not Harris Tweed and carries no Orb, which are protected marks. The pattern is a generic herringbone with an original check, not a registered tartan."
+],
+[
+"Teallach",
+"hearth",
+"Skara Brae, Orkney, a Neolithic village lived in from about 3180 to 2500 BC",
+[
+"In the winter of 1850 a storm stripped the sand from a dune and uncovered a village of stone houses. Each is one room built round a square stone hearth, with a stone dresser opposite the door and a box bed on either side.",
+"People cooked, worked and slept around that fire for six hundred years. It is often called the best-preserved Neolithic village in northern Europe, and about as close as you can get to the idea behind the name Hearthline."
+],
+"Skara Brae is far older than Gaelic, and Orkney was never Gaelic-speaking. Teallach is our name for the idea, not what its builders called it."
+],
+[
+"Na Fir-Chlis",
+"the nimble men",
+"The aurora over the Hebrides and the Northern Isles",
+[
+"In the Hebrides the northern lights are Na Fir-Chlis, the Nimble Men, warriors fighting an endless battle in the sky. Their blood gathers in a red cloud beneath them, and in the old story falls to earth as island bloodstones. That red is real: strong solar storms turn the aurora crimson.",
+"In Shetland and Orkney the same lights are the mirrie dancers, from the Norn word for shimmer. One sky, two languages, one image of light that moves."
+],
+"We tell the Hebridean story as a folk tale. The island skyline is generic, not a specific coastline."
+]
+]
+}
+];
+const ROM=['I','II','III'],PIECES=['Hoodie','Shirt','Pants'];
+
+$('#tabs').innerHTML=`<a href="#home">Home</a>`+V.map(v=>`<a href="#${v.id}">${v.c} – Volume ${v.n}</a>`).join('');
+const SETS=V.flatMap(v=>v.ch.map((c,j)=>({v,c,j})));
+const drawCards=f=>{$('#cards').innerHTML=SETS.filter(o=>!f||o.v.id===f).map(({v,c,j},k)=>`<a class="card rv" style="--d:${k%3}" href="#${v.id}" data-set="${v.id}/set-${j+1}"><div class="im"><img src="${v.art[j]}-on-light.webp" alt="${c[0]} print" loading="lazy" width="900" height="1200"></div><h3>${c[0]} set</h3><p>${v.c} – Volume ${v.n} · Hoodie, shirt, pants</p><div class="soon">Coming soon</div></a>`).join('');watch($('#cards'))};
+$('#chips').innerHTML=`<button type="button" aria-pressed="true" data-f="">All</button>`+V.map(v=>`<button type="button" aria-pressed="false" data-f="${v.id}">${v.c}</button>`).join('');
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$$('#chips button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawCards(b.dataset.f)});
+$('#track').innerHTML=V.map(v=>`<a class="panel" href="#${v.id}" style="--c:${v.a}">${v.art?`<img src="${v.art[2]}-on-dark.webp" alt="" loading="lazy">`:`<span class="big" aria-hidden="true">${v.n}</span>`}<span class="no">Volume ${v.n} · ${v.aka}</span><div><h3>${v.c}</h3><div class="row"><span>${v.ch?v.ch.map(c=>c[0]).join(' · '):'3 sets · story coming'}</span><span class="pill w">Explore</span></div></div></a>`).join('');
+$('#flinks').innerHTML=V.map(v=>`<li><a href="#${v.id}">${v.c} – Volume ${v.n}</a></li>`).join('');
+$('#toRail').addEventListener('click',e=>{e.preventDefault();$('#rail').scrollIntoView({behavior:RM?'auto':'smooth'})});
+
+const wp=$('#words');wp.innerHTML=wp.textContent.split(' ').map(w=>`<span>${w}</span>`).join(' ');
+const words=[...wp.children];
+
+function volHTML(i){
+ const v=V[i],nx=V[(i+1)%V.length];
+ const sets=ROM.map((r,s)=>{const nm=v.ch?v.ch[s][0]:'';return `<div class="set"><div class="sh rv"><h3>Set ${r}${nm?`: ${nm}`:''}</h3><span>${v.ch?v.ch[s][1]:'Name to come'}</span></div>
+   <div class="pieces">${PIECES.map((p,k)=>`<div class="box rv" style="--d:${k}" data-fw-slot="${v.id}/set-${s+1}/${p.toLowerCase()}"><div class="im"></div><h4>${nm?nm+' ':''}${p}</h4><p>Volume ${v.n} · Set ${r}</p><div class="soon">Coming soon</div></div>`).join('')}</div></div>`}).join('');
+ const story=v.ch?v.ch.map((c,j)=>`<article class="ch"><div class="im rv"><img src="${v.art[j]}-on-dark.webp" alt="${c[0]} back print" loading="lazy" width="900" height="1200"></div><div class="rv"><div class="eyebrow">Chapter ${ROM[j]} · Set ${ROM[j]}</div><h3>${c[0]}</h3><p class="gl">${c[1][0].toUpperCase()+c[1].slice(1)}</p><p class="src">${c[2]}</p>${c[3].map(t=>`<p class="tx">${t}</p>`).join('')}<p class="note">${c[4]}</p></div></article>`).join('')
+  :['The land','The craft','The people'].map((t,j)=>`<article class="ch"><div class="im ph rv"><span>Artwork coming</span></div><div class="rv"><div class="eyebrow">Chapter ${ROM[j]}</div><h3>${t}</h3><p class="tx" style="color:var(--mute)">This chapter of the ${v.c} story is being written.</p></div></article>`).join('');
+ return `<section class="vhero" style="--c:${v.a}">${v.art?`<img class="art" data-sp=".12" src="${v.art[0]}-on-dark.webp" alt="" width="900" height="1200">`:`<span class="big" data-sp=".2" aria-hidden="true">${v.n}</span>`}
+  <div class="txt pad"><div class="eyebrow rv">Volume ${v.n} · ${v.aka}</div><h1 class="rv" style="--d:1">${v.c}</h1><p class="rv" style="--d:2">${v.lede}</p><div class="cta rv" style="--d:3"><a class="pill w" href="#sets-${v.n}" data-jump>Shop the sets</a></div></div></section>
+ <section class="sec pad"><div class="hd rv"><h2>The story</h2></div><p class="intro-l rv">${v.intro||`Volume ${v.n} will be told in three chapters, one for each set.`}</p>${story}</section>
+ <section class="sec pad" id="sets-${v.n}"><div class="hd rv"><h2>The sets</h2><span style="color:var(--mute);font-weight:500">Each set: hoodie, shirt, pants</span></div>${sets}</section>
+ <a class="sec pad next" href="#${nx.id}" style="--c:${nx.a}"><div class="in"><div><span class="eyebrow">Next volume</span><strong>${nx.c} – Volume ${nx.n}</strong></div><span class="arr">→</span></div></a>`;
+}
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+const watch=root=>root.querySelectorAll('.rv:not(.in)').forEach(el=>io.observe(el));
+
+const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cio.unobserve(e.target);const b=e.target,n=+b.dataset.n,t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/1300);b.textContent=Math.round(n*(1-(1-k)**3));if(k<1)requestAnimationFrame(f)};if(!RM){b.textContent='0';requestAnimationFrame(f)}}),{threshold:.6});
+$$('.nums b').forEach(b=>cio.observe(b));
+
+let view='home';
+const track=$('#track'),rail=$('#rail'),prog=$('#prog'),cnt=$('#count'),hart=$('#hart');
+let ticking=false;
+function onScroll(){
+ if(ticking)return;ticking=true;
+ requestAnimationFrame(()=>{ticking=false;
+  const vh=innerHeight,max=document.documentElement.scrollHeight-vh;
+  prog.style.transform=`scaleX(${max>0?scrollY/max:0})`;
+  if(view==='home'){
+   const r=$('#mani').getBoundingClientRect(),k=Math.min(1,Math.max(0,(vh*.85-r.top)/(r.height*.9)));
+   const lit=Math.floor(k*words.length*1.05);words.forEach((w,j)=>w.style.opacity=j<lit?1:.15);
+   if(!RM){
+    const rr=rail.getBoundingClientRect(),p=Math.min(1,Math.max(0,-rr.top/(rr.height-vh)));
+    track.style.transform=`translateX(${-p*Math.max(0,track.scrollWidth-innerWidth)}px)`;
+    cnt.textContent=`${String(Math.min(5,1+Math.floor(p*4.99))).padStart(3,'0')} / 005`;
+    hart.style.transform=`translateY(${scrollY*.25}px) scale(${1+scrollY*.0002})`;
+   }
+  }else if(!RM){
+   $$('[data-sp]').forEach(el=>{el.style.transform=`translateY(${scrollY*+el.dataset.sp}px)`});
+  }
+ });
+}
+addEventListener('scroll',onScroll,{passive:true});
+addEventListener('resize',onScroll);
+document.addEventListener('click',e=>{const a=e.target.closest('[data-jump]');if(!a)return;e.preventDefault();const id=a.getAttribute('href'),go=()=>{const t=document.querySelector(id);if(t)t.scrollIntoView({behavior:RM?'auto':'smooth'})};if(id==='#shop'&&view!=='home'){location.hash='home';setTimeout(go,60)}else go()});
+
+function route(){
+ const h=location.hash.slice(1),i=V.findIndex(v=>v.id===h);
+ if(h&&h!=='home'&&i<0)return;
+ view=i<0?'home':h;
+ $('#home-view').hidden=i>=0;
+ const vv=$('#vol-view');vv.hidden=i<0;
+ if(i>=0){vv.innerHTML=volHTML(i);watch(vv)}else vv.innerHTML='';
+ $$('#tabs a').forEach(a=>{const on=a.getAttribute('href')==='#'+(i<0?'home':h);if(on){a.setAttribute('aria-current','page');a.scrollIntoView({block:'nearest',inline:'center'})}else a.removeAttribute('aria-current')});
+ document.title=i<0?'Hearthline':`${V[i].c} – Volume ${V[i].n} · Hearthline`;
+ window.scrollTo(0,0);onScroll();
+}
+addEventListener('hashchange',route);
+drawCards('');watch(document);route();
+}
+</script>
+<script src="store.js" defer></script>
+</body>
+</html>
