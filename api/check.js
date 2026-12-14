@@ -25,6 +25,8 @@ module.exports = async function handler(req, res) {
           name: p.name,
           description: String(p.description || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 1500),
           other_fields: Object.keys(p),
+          additionalInformation: p.additionalInformation,
+          sizeGuide: p.sizeGuide,
           variants: (p.variants || []).map(v => ({ name: v.name, attributes: v.attributes, weight: v.weight, dimensions: v.dimensions }))
         }));
         res.setHeader('Cache-Control', 'no-store');
