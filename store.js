@@ -65,6 +65,7 @@ function paint(){
   const ps=['hoodie','shirt','pants'].map(k=>S.slots[card.dataset.set+'/'+k]).filter(Boolean);if(!ps.length||card.dataset.painted)return;card.dataset.painted=1;
   const lo=ps.map(minPrice).filter(Boolean).sort((a,b)=>a.value-b.value)[0];
   const s=card.querySelector('.soon');if(s&&lo){s.textContent='From '+money(lo);s.className='soon price'}
+  const hero=imgs(ps[0])[0],im=card.querySelector('.im');if(hero&&im){im.classList.add('photo');im.innerHTML=`<img src="${esc(hero.url)}" alt="${esc(ps[0].name)}" loading="lazy">`}
  });
 }
 
