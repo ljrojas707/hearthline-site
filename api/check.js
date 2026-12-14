@@ -15,6 +15,21 @@ module.exports = async function handler(req, res) {
       out.fourthwall_status = r.status;
       const text = await r.text();
       let d; try { d = JSON.parse(text); } catch { d = null; }
+      if (d && Array.isArray(d.results) && req.query.detail) {
+        // One product of each garment type, with its description and variant details
+        const seen = new Set();
+        out.details = d.results.filter(p => {
+          const k = p.name.replace(/^.*?(box hoodie|premium tee|box tee|hoodie|tee|pants).*$/i, '$1').toLowerCase();
+          if (seen.has(k)) return false; seen.add(k); return true;
+        }).map(p => ({
+          name: p.name,
+          description: String(p.description || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 1500),
+          other_fields: Object.keys(p),
+          variants: (p.variants || []).map(v => ({ name: v.name, attributes: v.attributes, weight: v.weight, dimensions: v.dimensions }))
+        }));
+        res.setHeader('Cache-Control', 'no-store');
+        return res.json(out.details);
+      }
       if (d && Array.isArray(d.results)) {
         out.product_count = d.results.length;
         out.more_pages = !!(d.paging && d.paging.hasNextPage);
